@@ -10,16 +10,15 @@ import {
   Linking,
 } from 'react-native';
 
-// Expo Camera's imports
-import {
-  CameraView,
-  useCameraPermissions,
-} from 'expo-camera';
-
 import {
   SafeAreaProvider,
   SafeAreaView,
 } from 'react-native-safe-area-context';
+
+import {
+  CameraView,
+  useCameraPermissions,
+} from 'expo-camera';
 
 import type {
   CameraType,

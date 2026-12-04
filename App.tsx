@@ -9,8 +9,15 @@ import {
 } from 'react-native';
 
 // Expo Camera's imports
-import { useCameraPermissions } from 'expo-camera';
-import type { PermissionResponse } from 'expo-camera';
+import {
+  CameraView,
+  useCameraPermissions,
+} from 'expo-camera';
+
+import type {
+  CameraType,
+  PermissionResponse,
+} from 'expo-camera';
 
 export default function App(): ReactElement {
   // useCameraPermissions hook

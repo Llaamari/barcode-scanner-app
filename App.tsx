@@ -74,6 +74,11 @@ function BarcodeScanner(): ReactElement {
     setBarcode(barcodeData);
   };
 
+  // Resets the barcode and enables scanning again.
+  const handleScanAgain = (): void => {
+    setBarcode(null);
+  };
+
   // Waits for the permission status to load.
   if (permission === null) {
     return (

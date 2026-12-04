@@ -36,6 +36,14 @@ const BARCODE_TYPES: BarcodeType[] = [
 ];
 
 export default function App(): ReactElement {
+  return (
+    <SafeAreaProvider>
+      <BarcodeScanner />
+    </SafeAreaProvider>
+  );
+}
+
+function BarcodeScanner(): ReactElement {
   const [barcode, setBarcode] = useState<string | null>(null);
 
   // useCameraPermissions hook

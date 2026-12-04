@@ -19,6 +19,8 @@ import type {
   PermissionResponse,
 } from 'expo-camera';
 
+const CAMERA_FACING: CameraType = 'back';
+
 export default function App(): ReactElement {
   // useCameraPermissions hook
   const [permission, requestPermission]: [

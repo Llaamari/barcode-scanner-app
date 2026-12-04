@@ -74,14 +74,13 @@ export default function App(): ReactElement {
     );
   }
 
-  // Camera permission has been granted.
+  // Displays the camera preview.
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Barcode Scanner</Text>
-
-      <Text style={styles.message}>
-        Camera permission granted!
-      </Text>
+    <View style={styles.cameraContainer}>
+      <CameraView
+        style={styles.camera}
+        facing={CAMERA_FACING}
+      />
     </View>
   );
 }

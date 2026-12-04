@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import type { ReactElement } from 'react';
+
 import {
   View,
   Text,
@@ -31,6 +32,7 @@ const BARCODE_TYPES: BarcodeType[] = [
 
 export default function App(): ReactElement {
   const [barcode, setBarcode] = useState<string | null>(null);
+
   // useCameraPermissions hook
   const [permission, requestPermission]: [
     PermissionResponse | null,
@@ -107,7 +109,7 @@ export default function App(): ReactElement {
           barcode === null ? handleBarcodeScanned : undefined
         }
       />
-      
+
       <View style={styles.resultContainer}>
         <Text style={styles.resultText}>
           {barcode === null

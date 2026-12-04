@@ -45,6 +45,20 @@ export default function App(): ReactElement {
     await Linking.openSettings();
   };
 
+  // Handles a detected barcode.
+  const handleBarcodeScanned = (
+    // Function parameter typing
+    result: BarcodeScanningResult
+  ): void => {
+    // Barcode information
+    const barcodeType: string = result.type;
+    const barcodeData: string = result.data;
+    
+    // Printing to the console
+    console.log('Barcode type:', barcodeType);
+    console.log('Barcode data:', barcodeData);
+  };
+
   // Waits for the permission status to load.
   if (permission === null) {
     return (

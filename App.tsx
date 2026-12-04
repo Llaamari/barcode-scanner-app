@@ -111,7 +111,11 @@ function BarcodeScanner(): ReactElement {
 
   // Displays the camera preview and barcode result.
   return (
-    <View style={styles.cameraContainer}>
+    <SafeAreaView
+      style={styles.cameraContainer}
+      // The safe zones are taken into account along all four edges of the screen.
+      edges={['top', 'bottom', 'left', 'right']}
+    >
       <CameraView
         style={styles.camera}
         facing={CAMERA_FACING}
@@ -131,7 +135,7 @@ function BarcodeScanner(): ReactElement {
             : `Barcode: ${barcode}`}
         </Text>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

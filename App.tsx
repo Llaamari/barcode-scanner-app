@@ -53,13 +53,10 @@ export default function App(): ReactElement {
     // Function parameter typing
     result: BarcodeScanningResult
   ): void => {
-    // Barcode information
-    const barcodeType: string = result.type;
     const barcodeData: string = result.data;
     
-    // Printing to the console
-    console.log('Barcode type:', barcodeType);
-    console.log('Barcode data:', barcodeData);
+    // The event handler stores the identified sequence of numbers directly in React's state.
+    setBarcode(barcodeData);
   };
 
   // Waits for the permission status to load.

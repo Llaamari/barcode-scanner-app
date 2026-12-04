@@ -183,10 +183,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#000000',
     padding: 24,
     alignItems: 'center',
+    minHeight: 140,
+    justifyContent: 'center',
   },
   resultText: {
     color: '#FFFFFF',
     fontSize: 20,
     textAlign: 'center',
+  },
+  buttonContainer: {
+    marginTop: 16,
+    width: '100%',
   },
 });

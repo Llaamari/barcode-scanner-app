@@ -144,4 +144,14 @@ const styles = StyleSheet.create({
   camera: {
     flex: 1,
   },
+  resultContainer: {
+    backgroundColor: '#000000',
+    padding: 24,
+    alignItems: 'center',
+  },
+  resultText: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    textAlign: 'center',
+  },
 });

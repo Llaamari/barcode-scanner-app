@@ -17,6 +17,8 @@ import {
 import type {
   CameraType,
   PermissionResponse,
+  BarcodeType,
+  BarcodeScanningResult,
 } from 'expo-camera';
 
 const CAMERA_FACING: CameraType = 'back';

@@ -16,6 +16,11 @@ import {
   useCameraPermissions,
 } from 'expo-camera';
 
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+} from 'react-native-safe-area-context';
+
 import type {
   CameraType,
   PermissionResponse,

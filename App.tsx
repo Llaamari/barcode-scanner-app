@@ -22,6 +22,10 @@ import type {
 } from 'expo-camera';
 
 const CAMERA_FACING: CameraType = 'back';
+const BARCODE_TYPES: BarcodeType[] = [
+  'ean13',
+  'ean8',
+];
 
 export default function App(): ReactElement {
   // useCameraPermissions hook

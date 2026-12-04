@@ -30,6 +30,7 @@ const BARCODE_TYPES: BarcodeType[] = [
 ];
 
 export default function App(): ReactElement {
+  const [barcode, setBarcode] = useState<string | null>(null);
   // useCameraPermissions hook
   const [permission, requestPermission]: [
     PermissionResponse | null,

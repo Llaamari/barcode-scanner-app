@@ -94,7 +94,7 @@ export default function App(): ReactElement {
     );
   }
 
-  // Displays the camera preview and scans barcodes.
+  // Displays the camera preview and barcode result.
   return (
     <View style={styles.cameraContainer}>
       <CameraView
@@ -107,6 +107,15 @@ export default function App(): ReactElement {
           barcode === null ? handleBarcodeScanned : undefined
         }
       />
+      
+      <View style={styles.resultContainer}>
+        <Text style={styles.resultText}>
+          {barcode === null
+            ? 'Scan an EAN barcode'
+            // Use a template literal
+            : `Barcode: ${barcode}`}
+        </Text>
+      </View>
     </View>
   );
 }

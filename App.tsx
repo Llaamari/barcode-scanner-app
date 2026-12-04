@@ -139,6 +139,17 @@ function BarcodeScanner(): ReactElement {
             // Use a template literal
             : `Barcode: ${barcode}`}
         </Text>
+        
+        {/* Conditional rendering */}
+        {barcode !== null && (
+          <View style={styles.buttonContainer}>
+            <Button
+              title="Scan Again"
+              onPress={handleScanAgain}
+              color="#2196F3"
+            />
+          </View>
+        )}
       </View>
     </SafeAreaView>
   );

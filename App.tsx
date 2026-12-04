@@ -1,11 +1,78 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
 
-export default function App() {
+import type { ReactElement } from 'react';
+import {
+  View,
+  Text,
+  Button,
+  StyleSheet,
+  Linking,
+} from 'react-native';
+
+// Expo Camera's imports
+import { useCameraPermissions } from 'expo-camera';
+import type { PermissionResponse } from 'expo-camera';
+
+export default function App(): ReactElement {
+  // useCameraPermissions hook
+  const [permission, requestPermission]: [
+    PermissionResponse | null,
+    () => Promise<PermissionResponse>,
+    () => Promise<PermissionResponse>
+  ] = useCameraPermissions();
+
+  // Requests permission to use the camera.
+  const handleRequestPermission = async (): Promise<void> => {
+    await requestPermission();
+  };
+
+  // Opens the application settings.
+  const handleOpenSettings = async (): Promise<void> => {
+    await Linking.openSettings();
+  };
+
+  // Waits for the permission status to load.
+  if (permission === null) {
+    return (
+      <View style={styles.container}>
+        <Text>Checking camera permission...</Text>
+      </View>
+    );
+  }
+
+  // Handles missing camera permission.
+  if (!permission.granted) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.title}>Barcode Scanner</Text>
+
+        <Text style={styles.message}>
+          Camera permission is required to scan barcodes.
+        </Text>
+
+        {/* Requesting access again */}
+        {permission.canAskAgain ? (
+          <Button
+            title="Grant Permission"
+            onPress={handleRequestPermission}
+          />
+        ) : (
+          <Button
+            title="Open Settings"
+            onPress={handleOpenSettings}
+          />
+        )}
+      </View>
+    );
+  }
+
+  // Camera permission has been granted.
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Text style={styles.title}>Barcode Scanner</Text>
+
+      <Text style={styles.message}>
+        Camera permission granted!
+      </Text>
     </View>
   );
 }
@@ -13,8 +80,18 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  message: {
+    fontSize: 16,
+    textAlign: 'center',
+    marginBottom: 20,
   },
 });

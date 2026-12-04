@@ -103,7 +103,9 @@ export default function App(): ReactElement {
         barcodeScannerSettings={{
           barcodeTypes: BARCODE_TYPES,
         }}
-        onBarcodeScanned={handleBarcodeScanned}
+        onBarcodeScanned={
+          barcode === null ? handleBarcodeScanned : undefined
+        }
       />
     </View>
   );
